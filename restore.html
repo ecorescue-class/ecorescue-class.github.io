@@ -1,0 +1,12 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>생태계 구조대 | 이전 기록 가져오기</title><style>*{box-sizing:border-box}body{margin:0;background:#edf6fb;color:#17334b;font:17px/1.65 system-ui;word-break:keep-all}main{margin:6vh auto;padding:28px;max-width:480px}b{color:#087267}h1{font-size:26px;line-height:1.35}button{background:#06665c;color:white;font:700 18px system-ui;padding:15px 21px;border:0;border-radius:13px}small{display:block;margin-top:18px}</style></head><body><main><b>생태계 구조대</b><h1>이전 기록 가져오기</h1><p id="note" role="status">게임 첫 화면에서 ‘이전 기록 가져오기’를 눌러 주세요.</p><button hidden id="send">내 기록 복사하기</button><small>이전 기록은 그대로 남아요. 내 기기 안에서만 복사하고 서버에 보내지 않아요.</small></main><script>
+const target="https://207studio-edu.github.io", keys=["ecoRescue_v1"], app='eco-rescue', btn=document.getElementById('send'), note=document.getElementById('note');
+if(top===self && opener){
+ let saved;
+ try {saved=keys.map(k=>localStorage.getItem(k));
+ if(!saved[0]) note.textContent='이전 기록이 없어요. 전에 플레이한 기기와 브라우저가 맞는지 확인해 주세요. 이 창을 닫으면 게임으로 돌아가요.';
+ else {note.textContent='내가 쓰던 기기와 브라우저가 맞나요? 다른 친구의 기록이라면 창을 닫아 주세요.';btn.hidden=false;}
+ } catch {note.textContent='기록을 읽지 못했어요. 일반 창에서 다시 시도해 주세요.'}
+ btn.onclick=()=>{if(btn.hidden||!saved?.[0])return;btn.disabled=true;note.textContent='기록을 복사하고 있어요.';opener.postMessage({app,type:'copy-v1',saved},target);setTimeout(()=>{if(btn.disabled&&!btn.hidden){note.textContent='게임 창을 확인해 주세요. 복사가 되지 않았다면 창을 닫고 다시 시도해 주세요.'}},6000)};
+ addEventListener('message',e=>{if(e.origin!==target||e.source!==opener||e.data?.app!==app||e.data.type!=='result-v1')return;btn.hidden=true;note.textContent=e.data.ok?'복사했어요! 게임으로 돌아가서 ‘이어서 하기’을 눌러 주세요.':'새 주소에 기록이 있거나 저장 공간이 부족해요. 기존 기록은 지우지 않았어요.';if(e.data.ok)setTimeout(()=>window.close(),900)})
+}
+</script></body></html>
